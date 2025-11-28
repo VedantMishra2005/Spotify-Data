@@ -12,13 +12,13 @@ a["album_release_date"]=pd.to_datetime(a["album_release_date"],errors='coerce')
 a['year']=a['album_release_date'].dt.year
 
 a["artist_name"].value_counts().head(10)
-# print(b)
+
 
 a["artist_genres"].value_counts().head(10)
-# print(c)
+
 
 a["track_popularity"].describe()
-# print(d)
+
 
 top_song = a.sort_values("track_popularity",ascending=False).head(10)
 top_song[["track_name","artist_name","track_popularity"]]
@@ -47,3 +47,4 @@ print("Most common Genre:", a['artist_genres'].mode()[0])
 print("Most common Artist:", a['artist_name'].mode()[0])
 print("Oldest Year in Dataset:", a['year'].min())
 print("Newest Year in Dataset:", a['year'].max())
+
